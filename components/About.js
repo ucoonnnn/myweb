@@ -45,10 +45,12 @@ export default function About() {
         `,
       }}
     >
-      {/* depth layer */}
-      <div className="pointer-events-none absolute inset-0
-                      bg-gradient-to-b
-                      from-white/90 via-white/60 to-white/95" />
+      {/* DEPTH LAYER */}
+      <div
+        className="pointer-events-none absolute inset-0
+                   bg-gradient-to-b
+                   from-white/90 via-white/60 to-white/95"
+      />
 
       <div className="relative z-10 w-full max-w-6xl">
         <motion.div
@@ -65,7 +67,7 @@ export default function About() {
             gap-10 md:gap-12
           "
         >
-          {/* LEFT */}
+          {/* LEFT CONTENT */}
           <div className="flex-1 md:pr-8 text-center md:text-left">
             {/* LABEL */}
             <motion.div
@@ -104,7 +106,7 @@ export default function About() {
                 Yusran Rasendriya
               </span>
               , currently studying Informatics at President University. I’m
-              passionate about front-end development and love crafting clean,
+              passionate about front-end development and enjoy crafting clean,
               efficient, and user-friendly web interfaces.
             </motion.p>
 
@@ -117,13 +119,17 @@ export default function About() {
                 mb-8 max-w-xl mx-auto md:mx-0
               "
             >
-              I enjoy turning ideas into real products, focusing on good UX,
-              performance, and modern design. I’m also interested in
-              cybersecurity and how to make applications more secure.
+              I enjoy turning ideas into real products by focusing on good user
+              experience, performance, and modern design. I’m also interested in
+              cybersecurity and learning how to build more secure web
+              applications.
             </motion.p>
 
             {/* CTA */}
-            <motion.div variants={item} className="flex justify-center md:justify-start">
+            <motion.div
+              variants={item}
+              className="flex justify-center md:justify-start"
+            >
               <MotionLink
                 href="/about"
                 whileHover={{ scale: 1.04 }}
@@ -141,7 +147,7 @@ export default function About() {
             </motion.div>
           </div>
 
-          {/* RIGHT IMAGE (LAST) */}
+          {/* RIGHT IMAGE */}
           <motion.div
             variants={{
               hidden: { opacity: 0, x: 20 },
@@ -165,11 +171,14 @@ export default function About() {
                 ring-1 ring-black/5
               "
             >
+              {/* DECORATION */}
               <div
                 className="pointer-events-none absolute -top-6 -left-6
                            w-24 h-24 rounded-2xl
                            bg-slate-900 opacity-[0.06]"
               />
+
+              {/* PROFILE IMAGE */}
               <img
                 src="/profile.jpg"
                 alt="Yusran Rasendriya"
