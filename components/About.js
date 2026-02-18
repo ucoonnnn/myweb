@@ -180,7 +180,7 @@ export default function About() {
 
               {/* PROFILE IMAGE */}
               <img
-                src="/profile.png"
+                src="profile.jpg"
                 alt="Yusran Rasendriya"
                 className="relative z-10 w-full h-full object-cover"
               />
