@@ -1,22 +1,16 @@
 @import "tailwindcss";
 
-/* Base Style */
-body {
-  background-color: white;
-  color: #1f2937;
-  font-family: "Inter", sans-serif;
+html {
   scroll-behavior: smooth;
 }
 
-h1, h2, h3, h4 {
-  font-weight: 800;
-  letter-spacing: -0.02em;
+body {
+  background: #ffffff;
+  color: #0f172a;
+  font-family: 'Inter', system-ui, sans-serif;
 }
 
-p {
-  color: #6b7280;
-}
-
-a, button {
-  transition: all 0.3s ease-in-out;
+.dot-grid {
+  background-image: radial-gradient(circle, #cbd5e1 1px, transparent 1px);
+  background-size: 28px 28px;
 }

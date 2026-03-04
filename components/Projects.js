@@ -1,46 +1,43 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Link from "next/link";
+import TiltCard from "./TiltCard";
+import MagneticButton from "./MagneticButton";
 
 const projects = [
   {
+    number: "01",
     title: "Disnaker Bekasi Website",
     description:
-      "An official government public service website developed using the MERN Stack during my internship at Diskominfosantik. The system supports dynamic content management, public information dissemination, and an admin dashboard for internal operations.",
-    tags: ["MERN Stack", "React", "Public Service", "CMS"],
+      "Official government public service website built during internship at Diskominfosantik using MERN Stack, featuring dynamic CMS and admin dashboard.",
+    tags: ["MERN Stack", "React", "CMS"],
+    image: "/projects/disnaker.png",
   },
   {
+    number: "02",
     title: "Balitbang Bekasi Website",
     description:
-      "An official website for the Research and Development Agency (Balitbang/Bapelitbangda) of Bekasi Regency. Built using React to present institutional profiles, research activities, agendas, and public information with a clean and responsive interface.",
-    tags: ["React", "Tailwind CSS", "REST API", "Government"],
+      "Official website for the Research & Development Agency of Bekasi Regency. Built with React, presenting institutional profiles and research activities.",
+    tags: ["React", "Tailwind CSS", "REST API"],
+    image: "/projects/balitbang.png",
   },
   {
+    number: "03",
     title: "Personal Portfolio",
     description:
-      "A modern and elegant personal portfolio website built with Next.js and Tailwind CSS to showcase my profile, skills, and selected projects with smooth animations and clean UI.",
-    tags: ["Next.js", "Tailwind CSS", "Framer Motion"],
+      "A modern portfolio site built with Next.js and Tailwind CSS to showcase skills and projects with smooth animations.",
+    tags: ["Next.js", "Framer Motion"],
+    image: "/projects/portfolio.png",
   },
 ];
 
-/* ===== ANIMATION VARIANTS ===== */
 const container = {
   hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.08,
-    },
-  },
+  show: { transition: { staggerChildren: 0.1 } },
 };
-
 const item = {
-  hidden: { opacity: 0, y: 18 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.45, ease: "easeOut" },
-  },
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } },
 };
 
 export default function Projects() {
@@ -50,144 +47,107 @@ export default function Projects() {
       className="relative w-full py-20 md:py-24 px-6 md:px-16 flex justify-center overflow-hidden"
       style={{
         background: `
-          radial-gradient(
-            900px 480px at 50% -10%,
-            rgba(190, 205, 225, 0.35),
-            transparent 60%
-          ),
-          radial-gradient(
-            800px 500px at 85% 35%,
-            rgba(215, 225, 240, 0.30),
-            transparent 65%
-          ),
+          radial-gradient(900px 480px at 50% -10%, rgba(190, 205, 225, 0.35), transparent 60%),
+          radial-gradient(800px 500px at 85% 35%, rgba(215, 225, 240, 0.30), transparent 65%),
           #ffffff
         `,
       }}
     >
-      {/* depth layer */}
-      <div
-        className="pointer-events-none absolute inset-0
-                   bg-gradient-to-b
-                   from-white/90 via-white/60 to-white/95"
-      />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/90 via-white/60 to-white/95" />
 
       <motion.div
         variants={container}
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, amount: 0.3 }}
-        className="relative z-10 w-full max-w-6xl
-                   grid grid-cols-1 md:grid-cols-[0.9fr,1.1fr]
-                   gap-10 md:gap-14 items-start"
+        viewport={{ once: true, amount: 0.1 }}
+        className="relative z-10 w-full max-w-6xl"
       >
-        {/* LEFT – TEXT */}
-        <div className="md:pr-6 text-center md:text-left">
-          <motion.div
-            variants={item}
-            className="flex items-center justify-center md:justify-start gap-3 mb-4"
-          >
-            <span className="h-[2px] w-10 bg-slate-900 rounded-full" />
-            <span className="text-xs uppercase tracking-[0.18em] text-slate-400">
-              Projects
-            </span>
-          </motion.div>
+        {/* HEADER */}
+        <motion.div variants={item} className="flex items-center justify-center md:justify-start gap-3 mb-4">
+          <span className="h-[2px] w-10 bg-slate-900 rounded-full" />
+          <span className="text-xs uppercase tracking-[0.18em] text-slate-400">Projects</span>
+        </motion.div>
 
-          <motion.h2
-            variants={item}
-            className="text-3xl md:text-5xl font-extrabold
-                       text-slate-900 mb-4 leading-tight tracking-tight"
-          >
-            My Projects
-          </motion.h2>
+        <motion.h2
+          variants={item}
+          className="text-3xl md:text-5xl font-extrabold text-slate-900 mb-3 leading-tight tracking-tight text-center md:text-left"
+        >
+          My Projects
+        </motion.h2>
+        <motion.p
+          variants={item}
+          className="text-base md:text-lg text-slate-600 mb-14 max-w-xl text-center md:text-left mx-auto md:mx-0"
+        >
+          A selection of real-world projects built with clean UI and solid engineering.
+        </motion.p>
 
-          <motion.p
-            variants={item}
-            className="text-base md:text-lg text-slate-600
-                       leading-relaxed mb-8 max-w-xl mx-auto md:mx-0"
-          >
-            A selection of projects focusing on government websites and modern
-            web applications, built with clean UI, solid engineering practices,
-            and real-world implementation experience.
-          </motion.p>
+        {/* IMAGE CARD GRID */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {projects.map((p) => (
+            <motion.div key={p.number} variants={item}>
+              <TiltCard className="h-full" intensity={6}>
+                <div className="group bg-white rounded-[2rem] border border-slate-100 shadow-[0_20px_50px_-30px_rgba(15,23,42,0.25)] overflow-hidden h-full flex flex-col hover:shadow-[0_28px_60px_-25px_rgba(15,23,42,0.35)] transition-shadow">
 
-          <motion.div variants={item}>
-            <motion.a
-              href="/projects"
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.96 }}
-              className="
-                inline-block px-7 py-3
-                bg-slate-900 text-white
-                text-sm md:text-base font-medium
-                rounded-xl hover:bg-slate-800
-                transition shadow-md
-              "
-            >
-              View All Projects
-            </motion.a>
-          </motion.div>
-        </div>
+                  {/* IMAGE */}
+                  <div className="relative w-full aspect-video overflow-hidden bg-slate-100">
+                    <img
+                      src={p.image}
+                      alt={p.title}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    {/* number badge */}
+                    <div className="absolute top-3 left-3 bg-white/90 backdrop-blur text-slate-900 text-xs font-bold tracking-widest px-2.5 py-1 rounded-full">
+                      {p.number}
+                    </div>
+                    {/* arrow */}
+                    <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/80 backdrop-blur flex items-center justify-center text-slate-400 group-hover:text-slate-900 group-hover:bg-white transition-all">
+                      →
+                    </div>
+                  </div>
 
-        {/* RIGHT – PROJECT LIST */}
-        <div className="space-y-5">
-          {projects.map((project) => (
-            <motion.div
-              key={project.title}
-              variants={item}
-              whileHover={{ y: -4 }}
-              className="
-                group bg-white
-                border border-slate-200
-                rounded-2xl px-6 md:px-7 py-5 md:py-6
-                shadow-[0_18px_40px_-30px_rgba(15,23,42,0.35)]
-                cursor-pointer transition-transform
-              "
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <h3
-                    className="text-lg md:text-[1.3rem]
-                               font-semibold text-slate-900 mb-2
-                               group-hover:text-slate-950 transition-colors"
-                  >
-                    {project.title}
-                  </h3>
-
-                  <p
-                    className="text-sm md:text-[15px]
-                               text-slate-600 leading-relaxed mb-3"
-                  >
-                    {project.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="
-                          text-xs md:text-[11px]
-                          px-3 py-1 rounded-full
-                          bg-slate-50 text-slate-600
-                          border border-slate-200
-                        "
-                      >
-                        {tag}
-                      </span>
-                    ))}
+                  {/* CONTENT */}
+                  <div className="flex flex-col gap-3 p-6 flex-1">
+                    <h3 className="text-base font-bold text-slate-900 leading-snug">
+                      {p.title}
+                    </h3>
+                    <p className="text-sm text-slate-500 leading-relaxed flex-1">
+                      {p.description}
+                    </p>
+                    <div className="flex flex-wrap gap-2 mt-auto pt-2">
+                      {p.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="text-[11px] px-3 py-1 rounded-full bg-slate-900 text-white font-medium"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
-
-                <span
-                  className="mt-1 text-slate-300
-                             group-hover:text-slate-900
-                             transition-colors"
-                >
-                  →
-                </span>
-              </div>
+              </TiltCard>
             </motion.div>
           ))}
         </div>
+
+        {/* VIEW ALL */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-10 flex justify-center"
+        >
+          <MagneticButton>
+            <motion.a
+              href="/projects"
+              whileTap={{ scale: 0.95 }}
+              className="inline-flex items-center gap-2 px-7 py-3.5 bg-slate-900 text-white rounded-xl font-medium text-sm hover:bg-slate-800 transition shadow-md"
+            >
+              View All Projects →
+            </motion.a>
+          </MagneticButton>
+        </motion.div>
       </motion.div>
     </section>
   );

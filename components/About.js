@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import MagneticButton from "./MagneticButton";
 
 const MotionLink = motion(Link);
 
@@ -125,25 +126,19 @@ export default function About() {
               applications.
             </motion.p>
 
-            {/* CTA */}
             <motion.div
               variants={item}
               className="flex justify-center md:justify-start"
             >
-              <MotionLink
-                href="/about"
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.96 }}
-                className="
-                  inline-block px-7 py-3
-                  bg-slate-900 text-white
-                  text-sm md:text-base font-medium
-                  rounded-xl hover:bg-slate-800
-                  transition shadow-md
-                "
-              >
-                Learn More
-              </MotionLink>
+              <MagneticButton>
+                <MotionLink
+                  href="/about"
+                  whileTap={{ scale: 0.96 }}
+                  className="inline-block px-7 py-3 bg-slate-900 text-white text-sm md:text-base font-medium rounded-xl hover:bg-slate-800 transition shadow-md"
+                >
+                  Learn More
+                </MotionLink>
+              </MagneticButton>
             </motion.div>
           </div>
 
